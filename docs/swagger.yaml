@@ -1,0 +1,1548 @@
+basePath: /
+definitions:
+  domain.CreateContactIntent:
+    properties:
+      company:
+        type: string
+      email:
+        type: string
+      message:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      service_name:
+        type: string
+    required:
+    - company
+    - email
+    - name
+    - phone
+    type: object
+  domain.CreateOrganization:
+    properties:
+      name:
+        type: string
+      organization_role_id:
+        type: integer
+    required:
+    - name
+    - organization_role_id
+    type: object
+  domain.CreateUser:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      organization_id:
+        type: integer
+      password:
+        type: string
+      role:
+        type: integer
+    required:
+    - email
+    - name
+    - organization_id
+    - password
+    - role
+    type: object
+  domain.ErrorResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  domain.Heartbeat:
+    properties:
+      duration:
+        type: integer
+      log_id:
+        type: integer
+    type: object
+  domain.HubService:
+    properties:
+      description:
+        type: string
+      icon_url:
+        type: string
+      id:
+        type: integer
+      last_update:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      screenshot_url:
+        type: string
+      status:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+    type: object
+  domain.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  domain.LoginResponse:
+    properties:
+      accessToken:
+        type: string
+      refreshToken:
+        type: string
+    type: object
+  domain.MarketingService:
+    properties:
+      benefits:
+        items:
+          type: string
+        type: array
+      description:
+        type: string
+      features:
+        items:
+          type: string
+        type: array
+      icon_url:
+        type: string
+      id:
+        type: integer
+      marketing_name:
+        type: string
+      screenshot_url:
+        type: string
+      tag_line:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+    type: object
+  domain.PublicContactIntent:
+    properties:
+      company:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      message:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      service_name:
+        type: string
+      status:
+        type: string
+    type: object
+  domain.PublicOrganization:
+    properties:
+      id:
+        type: integer
+      logo_url:
+        type: string
+      name:
+        type: string
+      nickname:
+        type: string
+    type: object
+  domain.PublicOrganizationRole:
+    properties:
+      id:
+        type: integer
+      role_name:
+        type: string
+    type: object
+  domain.PublicService:
+    properties:
+      app_url:
+        type: string
+      benefits:
+        type: string
+      description:
+        type: string
+      features:
+        type: string
+      icon_url:
+        type: string
+      id:
+        type: integer
+      is_marketing:
+        type: boolean
+      last_update:
+        type: string
+      marketing_name:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      screenshot_url:
+        type: string
+      status:
+        type: string
+      tag_line:
+        type: string
+      tags:
+        type: string
+      version:
+        type: string
+    type: object
+  domain.PublicUser:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      is_archived:
+        type: boolean
+      last_login:
+        type: string
+      name:
+        type: string
+      organization_id:
+        type: integer
+      organization_name:
+        type: string
+      role_id:
+        type: integer
+      role_name:
+        type: string
+    type: object
+  domain.PublicUserRole:
+    properties:
+      id:
+        type: integer
+      role_name:
+        type: string
+    type: object
+  domain.PublicUserServiceLog:
+    properties:
+      duration:
+        type: integer
+      id:
+        type: integer
+      service_id:
+        type: integer
+      user_id:
+        type: integer
+    type: object
+  domain.RecentActivityItem:
+    properties:
+      created_at:
+        type: string
+      duration:
+        type: integer
+      id:
+        type: integer
+      service_id:
+        type: integer
+      service_name:
+        type: string
+      user_email:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  domain.RefreshTokenRequest:
+    properties:
+      refreshToken:
+        type: string
+    required:
+    - refreshToken
+    type: object
+  domain.RefreshTokenResponse:
+    properties:
+      accessToken:
+        type: string
+      refreshToken:
+        type: string
+    type: object
+  domain.Service:
+    type: object
+  domain.ServiceUsageStats:
+    properties:
+      avg_duration:
+        type: number
+      service_id:
+        type: integer
+      service_name:
+        type: string
+      total_seconds:
+        type: integer
+      total_users:
+        type: integer
+    type: object
+  domain.SuccessResponse:
+    properties:
+      data:
+        description: Omits Data field if nil
+      message:
+        type: string
+    type: object
+  domain.TimeSeriesDataPoint:
+    properties:
+      date:
+        type: string
+      services:
+        additionalProperties:
+          $ref: '#/definitions/domain.TimeSeriesService'
+        description: 'key: service_name'
+        type: object
+    type: object
+  domain.TimeSeriesService:
+    properties:
+      access_count:
+        type: integer
+      total_seconds:
+        type: integer
+    type: object
+  domain.UpdateContactIntentStatus:
+    properties:
+      status:
+        enum:
+        - pending
+        - contacted
+        - completed
+        - cancelled
+        type: string
+    required:
+    - status
+    type: object
+  domain.UsageStatistics:
+    properties:
+      recent_activity:
+        items:
+          $ref: '#/definitions/domain.RecentActivityItem'
+        type: array
+      service_stats:
+        items:
+          $ref: '#/definitions/domain.ServiceUsageStats'
+        type: array
+      time_series_data:
+        items:
+          $ref: '#/definitions/domain.TimeSeriesDataPoint'
+        type: array
+      total_duration:
+        description: in seconds
+        type: integer
+      total_users:
+        type: integer
+    type: object
+  domain.UseService:
+    properties:
+      log_id:
+        type: integer
+      service:
+        $ref: '#/definitions/domain.PublicService'
+    type: object
+  domain.User:
+    type: object
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+host: 127.0.0.1:8080
+info:
+  contact:
+    email: suporte@solude.tech
+    name: Eng. Gabriel Coelho | InovaData development team
+    url: https://solude.tech
+  description: Platform API is a RESTful API for managing ...
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Platform API
+  version: 0.1.1
+paths:
+  /admin/contact-intents:
+    get:
+      description: Get all contact intents for admin review
+      operationId: getContactIntents
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of contact intents
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.PublicContactIntent'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all contact intents
+      tags:
+      - Admin
+  /admin/organization-roles:
+    get:
+      description: Get all organization roles for dropdowns
+      operationId: getOrganizationRoles
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of organization roles
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.PublicOrganizationRole'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all organization roles
+      tags:
+      - Admin
+  /admin/organizations/{id}/services:
+    get:
+      description: Get all services linked to an organization
+      operationId: getOrganizationServices
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of organization services
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.HubService'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get organization services
+      tags:
+      - Admin
+  /admin/organizations/{id}/users:
+    get:
+      description: Get all users belonging to an organization
+      operationId: getOrganizationUsers
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of organization users
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.PublicUser'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get organization users
+      tags:
+      - Admin
+  /admin/organizations/{organizationId}/services/{serviceId}:
+    delete:
+      description: Removes the link between a service and an organization
+      operationId: unlinkServiceFromOrganization
+      parameters:
+      - description: Organization ID
+        in: path
+        name: organizationId
+        required: true
+        type: integer
+      - description: Service ID
+        in: path
+        name: serviceId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Service unlinked successfully
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Unlink service from organization
+      tags:
+      - Admin
+  /admin/statistics:
+    get:
+      description: Get dashboard statistics for admin with optional filters
+      operationId: getUsageStatistics
+      parameters:
+      - description: Organization ID filter
+        in: query
+        name: organization_id
+        type: integer
+      - description: Start date filter (ISO format)
+        in: query
+        name: start_date
+        type: string
+      - description: End date filter (ISO format)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Usage statistics
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.UsageStatistics'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get usage statistics
+      tags:
+      - Admin
+  /admin/user-roles:
+    get:
+      description: Get all user roles for dropdowns
+      operationId: getUserRoles
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of user roles
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.PublicUserRole'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all user roles
+      tags:
+      - Admin
+  /admin/users/{userId}/{action}:
+    patch:
+      description: Archives or unarchives a user (soft delete)
+      operationId: toggleUserArchiveStatus
+      parameters:
+      - description: User ID
+        in: path
+        name: userId
+        required: true
+        type: integer
+      - description: 'Action: archive or unarchive'
+        in: path
+        name: action
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User status toggled successfully
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Toggle user archive status
+      tags:
+      - Admin
+  /contact-intent:
+    post:
+      consumes:
+      - application/json
+      description: Submit a contact request from the website form (agende demonstração)
+      operationId: createContactIntent
+      parameters:
+      - description: Contact intent object
+        in: body
+        name: contactIntent
+        required: true
+        schema:
+          $ref: '#/definitions/domain.CreateContactIntent'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Contact intent created successfully
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Create a new contact intent
+      tags:
+      - ContactIntent
+  /contact-intent/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      description: Update the status of a contact intent (admin only)
+      operationId: updateContactIntentStatus
+      parameters:
+      - description: Contact Intent ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Status update object
+        in: body
+        name: status
+        required: true
+        schema:
+          $ref: '#/definitions/domain.UpdateContactIntentStatus'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Status updated successfully
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "404":
+          description: Not Found - Contact intent not found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update contact intent status
+      tags:
+      - ContactIntent
+  /contact-intents:
+    get:
+      description: Get all contact intents from the database (admin only)
+      operationId: fetchContactIntents
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of contact intents
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.PublicContactIntent'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all contact intents
+      tags:
+      - ContactIntent
+  /forgot-password:
+    post:
+      consumes:
+      - application/json
+      description: Sends an email to the user with a link to reset their password
+      operationId: forgotPassword
+      parameters:
+      - description: User email
+        in: query
+        name: email
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Email sent successfully
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "404":
+          description: Not Found - User not found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Forgot Password
+      tags:
+      - Auth User
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates a user using their email and password, then returns
+        access and refresh tokens for session management.
+      operationId: login
+      parameters:
+      - description: Login Request
+        in: body
+        name: loginRequest
+        required: true
+        schema:
+          $ref: '#/definitions/domain.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successful login, returns access and refresh tokens
+          schema:
+            $ref: '#/definitions/domain.LoginResponse'
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "401":
+          description: Unauthorized - Incorrect email or password
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "404":
+          description: Not Found - User not found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Login user
+      tags:
+      - Auth User
+  /login-guest:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates a guest user using their IP address, then returns
+        access and refresh tokens for session management
+      operationId: loginGuest
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successful login, returns access and refresh tokens
+          schema:
+            $ref: '#/definitions/domain.LoginResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Login Guest
+      tags:
+      - Auth User
+  /organization:
+    post:
+      consumes:
+      - application/json
+      description: Create a new organization with the input payload
+      operationId: createOrganization
+      parameters:
+      - description: Organization object
+        in: body
+        name: organization
+        required: true
+        schema:
+          $ref: '#/definitions/domain.CreateOrganization'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.PublicOrganization'
+              type: object
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Create a new organization
+      tags:
+      - Organization
+  /organization/{id}:
+    delete:
+      description: Delete an organization by ID
+      operationId: deleteOrganization
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Delete organization
+      tags:
+      - Organization
+  /organization/{identifier}:
+    get:
+      description: Get organization by ID or name
+      operationId: getOrganization
+      parameters:
+      - description: Organization ID or name
+        in: path
+        name: identifier
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Organization object
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.PublicOrganization'
+              type: object
+        "404":
+          description: Not Found - Organization not found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Get organization by ID or name
+      tags:
+      - Organization
+  /organizations:
+    get:
+      description: Get all organizations from the database
+      operationId: fetchOrganizations
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of organizations
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.PublicOrganization'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Get all organizations
+      tags:
+      - Organization
+  /refresh-token:
+    post:
+      consumes:
+      - application/json
+      description: Refreshes the user's access token
+      operationId: refreshToken
+      parameters:
+      - description: Refresh Token Request
+        in: body
+        name: refreshTokenRequest
+        required: true
+        schema:
+          $ref: '#/definitions/domain.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Access token refreshed successfully
+          schema:
+            $ref: '#/definitions/domain.RefreshTokenResponse'
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "401":
+          description: Unauthorized - Invalid refresh token
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Refresh Token
+      tags:
+      - Auth User
+  /reset-password:
+    post:
+      consumes:
+      - application/json
+      description: Resets the user's password
+      operationId: resetPassword
+      parameters:
+      - description: User email
+        in: query
+        name: email
+        required: true
+        type: string
+      - description: New password
+        in: query
+        name: newPassword
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Password reset successfully
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "404":
+          description: Not Found - User not found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Reset Password
+      tags:
+      - Auth User
+  /services:
+    get:
+      description: Gets all available services
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              allOf:
+              - $ref: '#/definitions/domain.SuccessResponse'
+              - properties:
+                  data:
+                    items:
+                      $ref: '#/definitions/domain.PublicService'
+                    type: array
+                type: object
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Fetch Services
+      tags:
+      - Service
+    post:
+      consumes:
+      - application/json
+      description: Creates a new service
+      parameters:
+      - description: Service data
+        in: body
+        name: service
+        required: true
+        schema:
+          $ref: '#/definitions/domain.Service'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.PublicService'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Create Service
+      tags:
+      - Service
+  /services/{identifier}:
+    get:
+      description: Gets service by numeric ID (e.g., /services/123) or name (/services/my-service)
+      parameters:
+      - description: Service ID or Name
+        in: path
+        name: identifier
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.PublicService'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Get Service by Identifier
+      tags:
+      - Service
+  /services/{serviceID}:
+    delete:
+      description: Deletes a service
+      parameters:
+      - description: Service ID
+        in: path
+        name: serviceID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Delete Service
+      tags:
+      - Service
+    put:
+      consumes:
+      - application/json
+      description: Updates service data
+      parameters:
+      - description: Service ID
+        in: path
+        name: serviceID
+        required: true
+        type: integer
+      - description: Service data
+        in: body
+        name: service
+        required: true
+        schema:
+          $ref: '#/definitions/domain.Service'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.PublicService'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Update Service
+      tags:
+      - Service
+  /services/{serviceID}/application:
+    get:
+      consumes:
+      - application/json
+      description: Logs that a user started using a service, returns log ID and public
+        service data
+      parameters:
+      - description: Service ID
+        in: path
+        name: serviceID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.UseService'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Start using a service (create a usage log)
+      tags:
+      - Service
+  /services/{serviceID}/organization/{organizationID}:
+    post:
+      description: Links the service to an organization
+      parameters:
+      - description: Service ID
+        in: path
+        name: serviceID
+        required: true
+        type: integer
+      - description: Organization ID
+        in: path
+        name: organizationID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Set Service Availability
+      tags:
+      - Service
+  /services/heartbeat:
+    patch:
+      consumes:
+      - application/json
+      description: Adds usage duration (in seconds) to a log record
+      parameters:
+      - description: Heartbeat data
+        in: body
+        name: heartbeat
+        required: true
+        schema:
+          $ref: '#/definitions/domain.Heartbeat'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.SuccessResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Heartbeat usage
+      tags:
+      - Service
+  /services/marketing:
+    get:
+      description: Gets all marketing services
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/domain.MarketingService'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Get Marketing Services
+      tags:
+      - Website Service
+  /services/organization:
+    get:
+      description: Gets all services linked to an organization
+      parameters:
+      - description: Organization ID
+        in: path
+        name: organizationID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              items:
+                $ref: '#/definitions/domain.HubService'
+              type: array
+            type: array
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Get Services by Organization
+      tags:
+      - Service
+  /user-service-logs:
+    get:
+      description: Gets all user-service log entries
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              allOf:
+              - $ref: '#/definitions/domain.SuccessResponse'
+              - properties:
+                  data:
+                    items:
+                      $ref: '#/definitions/domain.PublicUserServiceLog'
+                    type: array
+                type: object
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Fetch all UserServiceLogs
+      tags:
+      - UserServiceLog
+  /user-service-logs/{identifier}:
+    get:
+      description: Gets a user-service log entry by a flexible identifier
+      parameters:
+      - description: Identifier
+        in: path
+        name: identifier
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.PublicUserServiceLog'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Get a UserServiceLog by ID or user:XXX or service:XXX
+      tags:
+      - UserServiceLog
+  /user-service-logs/{logID}:
+    delete:
+      description: Removes a user-service log record
+      parameters:
+      - description: UserServiceLog ID
+        in: path
+        name: logID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Delete a UserServiceLog
+      tags:
+      - UserServiceLog
+  /user/{id}:
+    delete:
+      description: Delete user by ID
+      operationId: deleteUser
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: User deleted successfully
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Delete user
+      tags:
+      - User
+    put:
+      consumes:
+      - application/json
+      description: Update user by ID
+      operationId: updateUser
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: User object
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/domain.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User updated successfully
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Update user
+      tags:
+      - User
+  /user/{identifier}:
+    get:
+      description: Get user by ID or email
+      operationId: getUser
+      parameters:
+      - description: User ID or email
+        in: path
+        name: identifier
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User object
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/domain.PublicUser'
+              type: object
+        "404":
+          description: Not Found - User not found
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Get user by ID or email
+      tags:
+      - User
+  /user/create:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account with the input payload
+      operationId: createUser
+      parameters:
+      - description: User object
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/domain.CreateUser'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User created successfully
+        "400":
+          description: Bad Request - Invalid input
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Create a new user account
+      tags:
+      - User
+  /users:
+    get:
+      description: Get all users from the database
+      operationId: fetchUsers
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of users
+          schema:
+            allOf:
+            - $ref: '#/definitions/domain.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/domain.PublicUser'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: Get all users
+      tags:
+      - User
+securityDefinitions:
+  BasicAuth:
+    type: basic
+swagger: "2.0"
